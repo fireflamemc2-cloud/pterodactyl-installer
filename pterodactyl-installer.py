@@ -1,6 +1,6 @@
 import time
 import subprocess
-
+import sys
 
 intro = ("""
 ╔════════════════════════════════————————————————WELCOME TO ——————————══════════════════════════════════════╗
@@ -40,23 +40,27 @@ menu = ("""
 
 print(intro)
 print(menu)
-input1 = input("Option: ")
+input1 = input("Option: ").strip()
+
 if input1 == "1":
-    print("Downloading...")
-    repo_url = "https://" + "https://github.com"
+    print("Downloading Panel...")
+    panel_url = "https://github." + "com/pterodactyl/panel/releases/latest/download/panel.tar.gz"
     subprocess.run(
-        f"git clone {repo_url} pterodactyl && "
-        "cd pterodactyl && "
-        "copy .env.example .env && "
-        "composer install --no-dev --optimize-autoloader && "
-        "yarn install && "
-        "yarn build:production",
+        "mkdir -p /var/www/pterodactyl && "
+        "cd /var/www/pterodactyl && "
+        f'curl -Lo panel.tar.gz "{panel_url}" && '
+        "tar -xzvf panel.tar.gz && "
+        "chmod -R 755 storage/* bootstrap/cache/ && "
+        "cp .env.example .env && "
+        "COMPOSER_ALLOW_SUPERUSER=1 composer install --no-dev --optimize-autoloader",
         shell=True,
         check=True
     )
+    print("Panel downloaded!")
+
 elif input1 == "2":
     print("Downloading Wings...")
-    wings_url = "https://github.com/" + "pterodactyl/wings/releases/latest/download/wings_linux_amd64"
+    wings_url = "https://github." + "com/pterodactyl/wings/releases/latest/download/wings_linux_amd64"
     subprocess.run(
         "mkdir -p /etc/pterodactyl && "
         f'curl -L -o /usr/local/bin/wings "{wings_url}" && '
@@ -64,12 +68,12 @@ elif input1 == "2":
         shell=True,
         check=True
     )
+    print("Wings downloaded!")
 
 elif input1 == "3":
     print("Downloading Panel and Wings...")
-    panel_url = "https://github.com" + "pterodactyl/panel/releases/latest/download/panel.tar.gz"
-    wings_url = "https://github.com" + "pterodactyl/wings/releases/latest/download/wings_linux_amd64"
-
+    panel_url = "https://github." + "com/pterodactyl/panel/releases/latest/download/panel.tar.gz"
+    wings_url = "https://github." + "com/pterodactyl/wings/releases/latest/download/wings_linux_amd64"
     subprocess.run(
         "mkdir -p /var/www/pterodactyl && "
         "cd /var/www/pterodactyl && "
@@ -84,6 +88,7 @@ elif input1 == "3":
         shell=True,
         check=True
     )
+    print("Panel and Wings downloaded!")
 
 elif input1 == "4":
     print("Removing the Panel...")
@@ -115,7 +120,6 @@ elif input1 == "5":
     )
     print("Wings removed!")
 
-
 elif input1 == "6":
     print("Removing Panel and Wings...")
     subprocess.run(
@@ -131,10 +135,10 @@ elif input1 == "6":
         check=True
     )
     print("Panel and Wings removed!")
+
 elif input1 == "7":
     print("Updating the Panel...")
-    panel_url = "https://github.com" + "pterodactyl/panel/releases/latest/download/panel.tar.gz"
-
+    panel_url = "https://github." + "com/pterodactyl/panel/releases/latest/download/panel.tar.gz"
     subprocess.run(
         "cd /var/www/pterodactyl && "
         "php artisan down && "
@@ -155,12 +159,3 @@ elif input1 == "7":
 elif input1 == "0":
     print("Exiting...")
     sys.exit(0)
-
-
-
-
-
-  
-
-
-
